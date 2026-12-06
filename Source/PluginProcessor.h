@@ -4,12 +4,14 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "Parameters.h"
 #include "SynthVoice.h"
+#include "SynthEngine.h"
+#include "Arpeggiator.h"
 
-class TriSynthProcessor : public juce::AudioProcessor
+class GmSq1Processor : public juce::AudioProcessor
 {
 public:
-    TriSynthProcessor();
-    ~TriSynthProcessor() override = default;
+    GmSq1Processor();
+    ~GmSq1Processor() override = default;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -36,12 +38,13 @@ public:
 
     // Declaration order matters: apvts -> params -> synth
     juce::AudioProcessorValueTreeState apvts;
-    juce::MidiKeyboardState keyboardState;   // lets the on-screen keyboard play the synth
 
 private:
     ParamPointers params;
-    juce::Synthesiser synth;
+    LfoClock lfoClock;      // free-running LFO positions, shared by all voices
+    SynthEngine synth;
+    Arpeggiator arp;
     float lastMaster = 0.7f;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TriSynthProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GmSq1Processor)
 };
