@@ -2,6 +2,8 @@
 
 A polyphonic (1 to 32 voices) software synthesizer plugin built with JUCE 8.
 
+<img width="817" height="821" alt="GMSQ1" src="https://github.com/user-attachments/assets/9ab777bb-8f5d-4bb3-9da4-8058c7e6d04c" />
+
 ## Signal flow (per voice)
 
 ```
